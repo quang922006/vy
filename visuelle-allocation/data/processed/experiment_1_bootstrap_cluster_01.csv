@@ -1,0 +1,5 @@
+metric,estimate,ci_95_lower,ci_95_upper
+rq1_m1_benefit_fresh,945.0,795.0,1109.0
+m1_benefit_stale,986.0,823.975,1155.0
+rq2_fresh_minus_stale,-41.0,-101.0,20.0
+gap_forecast_vs_stock,642.0,476.0,814.0

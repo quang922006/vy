@@ -1,0 +1,5 @@
+model,stock_condition,shortage,ending_stock
+m0,fresh_stock,5669.0,14202.0
+m0,stale_stock,5872.0,14405.0
+m1,fresh_stock,5017.0,13550.0
+m1,stale_stock,5180.0,13713.0
