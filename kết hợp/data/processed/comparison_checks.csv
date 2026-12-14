@@ -1,0 +1,4 @@
+cluster,first_week_rows,first_week_mismatch,later_rows,balance_errors,later_rows_with_different_stock
+pilot,10872,0,70752,0,46160
+cluster_01,10200,0,60120,0,36312
+cluster_02,7080,0,44064,0,26576

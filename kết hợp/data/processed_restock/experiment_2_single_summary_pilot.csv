@@ -1,0 +1,9 @@
+scenario,policy,shortage,ending_stock,changed_rate,api_calls
+known_arrivals,full_sync,99.0,173862.0,0.0,124
+known_arrivals,no_api,99.0,173862.0,0.0,0
+known_arrivals,priority,99.0,173862.0,0.0,62
+known_arrivals,round_robin,99.0,173862.0,0.0,62
+unplanned_arrivals,full_sync,89.0,179388.0,0.0022052337547780066,124
+unplanned_arrivals,no_api,89.0,179388.0,0.0,0
+unplanned_arrivals,priority,89.0,179388.0,0.0013231402528668039,62
+unplanned_arrivals,round_robin,89.0,179388.0,0.0008820935019112026,62

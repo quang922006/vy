@@ -1,0 +1,875 @@
+
+>>> 04_experiment_allocation.py --cluster pilot --mode multi
+Cụm pilot: cửa hàng 12, 30; tỷ lệ cung 75%
+Chế độ: ĐA KỲ (chính), tồn cuối tuần được mang sang tuần sau.
+Số dòng số bán bất thường trong bảng tuần: 126
+Số trường hợp được chấm: 6,802/6,985 (bỏ 0 ca sau chỗ đứt chuỗi)
+Số chuỗi (mã hàng): 906; độ dài chuỗi trung bình 7.5 tuần
+                          shortage  ending_stock  season_end_stock
+model stock_condition                                             
+m0    fresh_stock            948.0      158270.0           22488.0
+      stale_stock           1068.0      158950.0           22608.0
+      stale_plus_shipped    1231.0      159665.0           22771.0
+m1    fresh_stock            988.0      158560.0           22528.0
+      stale_stock           1138.0      159348.0           22678.0
+      stale_plus_shipped    1362.0      160168.0           22902.0
+RQ1: -40
+Lợi ích M1 khi dùng tồn chậm: -70
+Lợi ích cập nhật tồn khi dùng M0: +120
+Chênh lệch chỉ nâng dự báo trừ chỉ cập nhật tồn: -190
+RQ2: +30
+Độ nhạy: lợi ích cập nhật tồn khi tồn chậm đã cộng hàng vừa gửi (M0): +283
+Đã lưu experiment_1_pilot.csv và experiment_1_summary_pilot.csv.
+
+>>> 05_bootstrap_experiment_1.py --cluster pilot --mode multi
+Cụm: pilot; chế độ: multi
+Số mã hàng: 906
+Số lượt bootstrap: 5,000
+               metric  estimate  ci_95_lower  ci_95_upper
+ rq1_m1_benefit_fresh     -40.0       -87.00          5.0
+     m1_benefit_stale     -70.0      -119.00        -23.0
+rq2_fresh_minus_stale      30.0         2.00         60.0
+gap_forecast_vs_stock    -190.0      -261.02       -122.0
+
+Đã lưu: C:\visuelle-allocation 2\kết hợp\data\processed_restock\experiment_1_bootstrap_pilot.csv
+
+>>> 08_grid_lambda_mu.py --cluster pilot --mode multi
+Cụm: pilot; chế độ: multi
+Đối chiếu với file 04: khớp cả 4 điểm (M0/M1 × tồn chậm/tồn mới).
+
+Tổng đơn vị thiếu, cung 50% (hàng: λ, cột: μ)
+mu    0.00  0.25  0.50  0.75  1.00
+lam                               
+0.00  2468  2425  2389  2356  2321
+0.25  2413  2370  2321  2277  2257
+0.50  2347  2294  2243  2201  2181
+0.75  2258  2217  2172  2119  2103
+1.00  2234  2164  2133  2079  2070
+
+Tổng đơn vị thiếu, cung 75% (hàng: λ, cột: μ)
+mu    0.00  0.25  0.50  0.75  1.00
+lam                               
+0.00  1068  1029  1008   972   948
+0.25  1013   974   936   892   859
+0.50   949   905   868   821   795
+0.75   895   855   810   768   749
+1.00   872   823   783   748   736
+
+Tổng đơn vị thiếu, cung 100% (hàng: λ, cột: μ)
+mu    0.00  0.25  0.50  0.75  1.00
+lam                               
+0.00   437   407   383   346   333
+0.25   398   368   335   306   283
+0.50   339   308   281   249   230
+0.75   282   259   229   208   194
+1.00   260   232   208   188   185
+
+Số ca được chấm: 6,802; số mã hàng: 906
+Đã lưu experiment_1_grid_pilot.csv và experiment_1_grid_summary_pilot.csv.
+
+>>> 09_bootstrap_grid.py --cluster pilot --mode multi
+Cụm: pilot; chế độ: multi
+Số mã hàng: 906; số lượt bootstrap: 5,000
+ supply                                 metric  lam  mu  estimate  ci_95_lower  ci_95_upper
+   0.50                                   gain  0.0 1.0    147.00       112.00       183.00
+   0.50                                   gain  1.0 0.0    234.00       170.00       302.00
+   0.50                                   gain  1.0 1.0    398.00       323.00       476.00
+   0.50                            interaction  1.0 1.0     17.00       -17.00        51.02
+   0.50         forecast_minus_stock_same_dose  1.0 1.0     87.00        22.00       156.00
+   0.50 lambda_equivalent_to_full_stock_update  NaN 1.0      0.57         0.42         0.72
+   0.75                                   gain  0.0 1.0    120.00        79.00       162.00
+   0.75                                   gain  1.0 0.0    196.00       144.00       255.00
+   0.75                                   gain  1.0 1.0    332.00       261.00       408.00
+   0.75                            interaction  1.0 1.0     16.00       -17.00        53.00
+   0.75         forecast_minus_stock_same_dose  1.0 1.0     76.00        23.00       136.00
+   0.75 lambda_equivalent_to_full_stock_update  NaN 1.0      0.50         0.33         0.74
+   1.00                                   gain  0.0 1.0    104.00        68.00       142.00
+   1.00                                   gain  1.0 0.0    177.00       126.00       233.00
+   1.00                                   gain  1.0 1.0    252.00       184.98       326.00
+   1.00                            interaction  1.0 1.0    -29.00       -60.00         3.02
+   1.00         forecast_minus_stock_same_dose  1.0 1.0     73.00        38.00       111.00
+   1.00 lambda_equivalent_to_full_stock_update  NaN 1.0      0.53         0.41         0.65
+
+Đã lưu: C:\visuelle-allocation 2\kết hợp\data\processed_restock\experiment_1_grid_bootstrap_pilot.csv
+Đã lưu: C:\visuelle-allocation 2\kết hợp\data\processed_restock\experiment_1_grid_heatmap_pilot.png
+
+>>> 10_lag_experiment.py --cluster pilot --mode multi
+Cụm: pilot; chế độ: multi
+Kiểm tra mô phỏng tồn: khớp file 04 (tồn đúng và tồn trễ 1 tuần).
+Số ca dùng chung cho cả 3 độ trễ: 6,802 (so với 6,802 ca của file 04).
+
+Cung 50%: ước lượng [khoảng tin cậy 95%], đơn vị thiếu giảm
+metric    stock_only_gain forecast_only_gain forecast_minus_stock_dose_1 forecast_minus_stock_dose_0.25 interaction_both_full lambda_equivalent_to_full_stock_update
+lag_weeks                                                                                                                                                           
+0                0 [0, 0]     251 [188, 320]              251 [188, 320]                    64 [40, 92]              0 [0, 0]                         không xác định
+1          147 [112, 183]     234 [170, 302]                87 [22, 156]                   12 [-17, 47]          17 [-17, 51]                      0.57 [0.42, 0.72]
+2          268 [209, 329]     197 [131, 270]               -71 [-148, 9]                  -34 [-63, -4]           54 [13, 97]                         không xác định
+  Liều 0,25, trễ 0 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 1 tuần: chưa phân biệt được
+  Liều 0,25, trễ 2 tuần: tồn hơn dự báo
+
+Cung 75%: ước lượng [khoảng tin cậy 95%], đơn vị thiếu giảm
+metric    stock_only_gain forecast_only_gain forecast_minus_stock_dose_1 forecast_minus_stock_dose_0.25 interaction_both_full lambda_equivalent_to_full_stock_update
+lag_weeks                                                                                                                                                           
+0                0 [0, 0]     212 [158, 271]              212 [158, 271]                   89 [64, 117]              0 [0, 0]                         không xác định
+1           120 [78, 161]     196 [145, 251]                76 [23, 131]                    16 [-5, 37]          16 [-18, 54]                      0.50 [0.34, 0.74]
+2          236 [173, 302]      151 [96, 210]             -85 [-151, -19]                   -6 [-31, 20]          61 [15, 109]                         không xác định
+  Liều 0,25, trễ 0 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 1 tuần: chưa phân biệt được
+  Liều 0,25, trễ 2 tuần: chưa phân biệt được
+
+Cung 100%: ước lượng [khoảng tin cậy 95%], đơn vị thiếu giảm
+metric    stock_only_gain forecast_only_gain forecast_minus_stock_dose_1 forecast_minus_stock_dose_0.25 interaction_both_full lambda_equivalent_to_full_stock_update
+lag_weeks                                                                                                                                                           
+0                0 [0, 0]     148 [102, 198]              148 [102, 198]                    50 [34, 67]              0 [0, 0]                         không xác định
+1           104 [68, 143]     177 [125, 233]                73 [38, 110]                     9 [-7, 25]          -29 [-60, 5]                      0.53 [0.41, 0.65]
+2          184 [124, 248]     159 [104, 218]               -25 [-72, 20]                   -4 [-22, 15]         -11 [-53, 35]                         không xác định
+  Liều 0,25, trễ 0 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 1 tuần: chưa phân biệt được
+  Liều 0,25, trễ 2 tuần: chưa phân biệt được
+
+Đã lưu experiment_1_lag_bootstrap_pilot.csv và experiment_1_lag_grid_summary_pilot.csv.
+
+>>> 04_experiment_allocation.py --cluster cluster_01 --mode multi
+Cụm cluster_01: cửa hàng 3, 12, 30, 36; tỷ lệ cung 75%
+Chế độ: ĐA KỲ (chính), tồn cuối tuần được mang sang tuần sau.
+Số dòng số bán bất thường trong bảng tuần: 274
+Số trường hợp được chấm: 2,930/3,062 (bỏ 0 ca sau chỗ đứt chuỗi)
+Số chuỗi (mã hàng): 425; độ dài chuỗi trung bình 6.9 tuần
+                          shortage  ending_stock  season_end_stock
+model stock_condition                                             
+m0    fresh_stock           1319.0      128981.0           19509.0
+      stale_stock           1571.0      130185.0           19761.0
+      stale_plus_shipped    1760.0      131179.0           19950.0
+m1    fresh_stock           1384.0      129430.0           19574.0
+      stale_stock           1622.0      130607.0           19812.0
+      stale_plus_shipped    1986.0      131998.0           20176.0
+RQ1: -65
+Lợi ích M1 khi dùng tồn chậm: -51
+Lợi ích cập nhật tồn khi dùng M0: +252
+Chênh lệch chỉ nâng dự báo trừ chỉ cập nhật tồn: -303
+RQ2: -14
+Độ nhạy: lợi ích cập nhật tồn khi tồn chậm đã cộng hàng vừa gửi (M0): +441
+Đã lưu experiment_1_cluster_01.csv và experiment_1_summary_cluster_01.csv.
+
+>>> 05_bootstrap_experiment_1.py --cluster cluster_01 --mode multi
+Cụm: cluster_01; chế độ: multi
+Số mã hàng: 425
+Số lượt bootstrap: 5,000
+               metric  estimate  ci_95_lower  ci_95_upper
+ rq1_m1_benefit_fresh     -65.0      -122.00         -5.0
+     m1_benefit_stale     -51.0      -108.00          8.0
+rq2_fresh_minus_stale     -14.0       -58.00         30.0
+gap_forecast_vs_stock    -303.0      -391.02       -212.0
+
+Đã lưu: C:\visuelle-allocation 2\kết hợp\data\processed_restock\experiment_1_bootstrap_cluster_01.csv
+
+>>> 08_grid_lambda_mu.py --cluster cluster_01 --mode multi
+Cụm: cluster_01; chế độ: multi
+Đối chiếu với file 04: khớp cả 4 điểm (M0/M1 × tồn chậm/tồn mới).
+
+Tổng đơn vị thiếu, cung 50% (hàng: λ, cột: μ)
+mu    0.00  0.25  0.50  0.75  1.00
+lam                               
+0.00  3509  3411  3310  3210  3165
+0.25  3320  3216  3122  3000  2949
+0.50  3112  3028  2900  2782  2740
+0.75  2935  2848  2737  2633  2568
+1.00  2849  2718  2631  2526  2486
+
+Tổng đơn vị thiếu, cung 75% (hàng: λ, cột: μ)
+mu    0.00  0.25  0.50  0.75  1.00
+lam                               
+0.00  1571  1506  1432  1362  1319
+0.25  1438  1371  1286  1203  1153
+0.50  1312  1219  1127  1037   996
+0.75  1179  1085   989   913   884
+1.00  1128  1009   924   851   833
+
+Tổng đơn vị thiếu, cung 100% (hàng: λ, cột: μ)
+mu    0.00  0.25  0.50  0.75  1.00
+lam                               
+0.00   671   617   559   509   472
+0.25   591   521   460   407   366
+0.50   488   409   340   281   254
+0.75   387   313   239   184   161
+1.00   342   249   188   144   129
+
+Số ca được chấm: 2,930; số mã hàng: 425
+Đã lưu experiment_1_grid_cluster_01.csv và experiment_1_grid_summary_cluster_01.csv.
+
+>>> 09_bootstrap_grid.py --cluster cluster_01 --mode multi
+Cụm: cluster_01; chế độ: multi
+Số mã hàng: 425; số lượt bootstrap: 5,000
+ supply                                 metric  lam  mu  estimate  ci_95_lower  ci_95_upper
+   0.50                                   gain  0.0 1.0    344.00       265.98       425.00
+   0.50                                   gain  1.0 0.0    660.00       521.00       807.00
+   0.50                                   gain  1.0 1.0   1023.00       860.00      1195.02
+   0.50                            interaction  1.0 1.0     19.00       -49.00        89.00
+   0.50         forecast_minus_stock_same_dose  1.0 1.0    316.00       198.00       442.00
+   0.50 lambda_equivalent_to_full_stock_update  NaN 1.0      0.44         0.36         0.53
+   0.75                                   gain  0.0 1.0    252.00       187.00       319.02
+   0.75                                   gain  1.0 0.0    443.00       341.98       554.00
+   0.75                                   gain  1.0 1.0    738.00       596.00       890.00
+   0.75                            interaction  1.0 1.0     43.00        -8.00        98.00
+   0.75         forecast_minus_stock_same_dose  1.0 1.0    191.00       112.00       279.00
+   0.75 lambda_equivalent_to_full_stock_update  NaN 1.0      0.49         0.38         0.60
+   1.00                                   gain  0.0 1.0    199.00       139.98       264.00
+   1.00                                   gain  1.0 0.0    329.00       245.00       423.00
+   1.00                                   gain  1.0 1.0    542.00       410.00       688.00
+   1.00                            interaction  1.0 1.0     14.00       -38.00        75.02
+   1.00         forecast_minus_stock_same_dose  1.0 1.0    130.00        71.00       192.00
+   1.00 lambda_equivalent_to_full_stock_update  NaN 1.0      0.54         0.42         0.67
+
+Đã lưu: C:\visuelle-allocation 2\kết hợp\data\processed_restock\experiment_1_grid_bootstrap_cluster_01.csv
+Đã lưu: C:\visuelle-allocation 2\kết hợp\data\processed_restock\experiment_1_grid_heatmap_cluster_01.png
+
+>>> 10_lag_experiment.py --cluster cluster_01 --mode multi
+Cụm: cluster_01; chế độ: multi
+Kiểm tra mô phỏng tồn: khớp file 04 (tồn đúng và tồn trễ 1 tuần).
+Số ca dùng chung cho cả 3 độ trễ: 2,930 (so với 2,930 ca của file 04).
+
+Cung 50%: ước lượng [khoảng tin cậy 95%], đơn vị thiếu giảm
+metric    stock_only_gain forecast_only_gain forecast_minus_stock_dose_1 forecast_minus_stock_dose_0.25 interaction_both_full lambda_equivalent_to_full_stock_update
+lag_weeks                                                                                                                                                           
+0                0 [0, 0]     679 [559, 810]              679 [559, 810]                 216 [171, 267]              0 [0, 0]                         không xác định
+1          344 [266, 425]     660 [521, 807]              316 [198, 442]                   91 [51, 134]          19 [-49, 89]                      0.44 [0.36, 0.53]
+2          548 [448, 654]     535 [404, 680]             -13 [-139, 115]                   22 [-18, 63]         144 [62, 227]                         không xác định
+  Liều 0,25, trễ 0 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 1 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 2 tuần: chưa phân biệt được
+
+Cung 75%: ước lượng [khoảng tin cậy 95%], đơn vị thiếu giảm
+metric    stock_only_gain forecast_only_gain forecast_minus_stock_dose_1 forecast_minus_stock_dose_0.25 interaction_both_full lambda_equivalent_to_full_stock_update
+lag_weeks                                                                                                                                                           
+0                0 [0, 0]     486 [386, 596]              486 [386, 596]                 166 [129, 207]              0 [0, 0]                         không xác định
+1          252 [189, 321]     443 [345, 554]              191 [112, 279]                   68 [35, 105]           43 [-8, 97]                      0.49 [0.37, 0.61]
+2          455 [356, 565]     337 [250, 434]            -118 [-209, -27]                  -13 [-44, 16]         149 [80, 222]                         không xác định
+  Liều 0,25, trễ 0 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 1 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 2 tuần: chưa phân biệt được
+
+Cung 100%: ước lượng [khoảng tin cậy 95%], đơn vị thiếu giảm
+metric    stock_only_gain forecast_only_gain forecast_minus_stock_dose_1 forecast_minus_stock_dose_0.25 interaction_both_full lambda_equivalent_to_full_stock_update
+lag_weeks                                                                                                                                                           
+0                0 [0, 0]     343 [247, 447]              343 [247, 447]                  106 [73, 143]              0 [0, 0]                         không xác định
+1          199 [141, 262]     329 [243, 424]               130 [72, 194]                     26 [2, 53]          14 [-39, 73]                      0.54 [0.42, 0.66]
+2          363 [268, 466]     278 [200, 365]             -85 [-158, -14]                  -30 [-54, -7]           65 [1, 136]                         không xác định
+  Liều 0,25, trễ 0 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 1 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 2 tuần: tồn hơn dự báo
+
+Đã lưu experiment_1_lag_bootstrap_cluster_01.csv và experiment_1_lag_grid_summary_cluster_01.csv.
+
+>>> 04_experiment_allocation.py --cluster cluster_02 --mode multi
+Cụm cluster_02: cửa hàng 18, 19, 46, 47; tỷ lệ cung 75%
+Chế độ: ĐA KỲ (chính), tồn cuối tuần được mang sang tuần sau.
+Số dòng số bán bất thường trong bảng tuần: 296
+Số trường hợp được chấm: 2,131/2,201 (bỏ 0 ca sau chỗ đứt chuỗi)
+Số chuỗi (mã hàng): 295; độ dài chuỗi trung bình 7.2 tuần
+                          shortage  ending_stock  season_end_stock
+model stock_condition                                             
+m0    fresh_stock            882.0       74354.0           10839.0
+      stale_stock           1011.0       75037.0           10968.0
+      stale_plus_shipped    1052.0       75301.0           11009.0
+m1    fresh_stock            881.0       74435.0           10838.0
+      stale_stock            994.0       75057.0           10951.0
+      stale_plus_shipped    1120.0       75561.0           11077.0
+RQ1: +1
+Lợi ích M1 khi dùng tồn chậm: +17
+Lợi ích cập nhật tồn khi dùng M0: +129
+Chênh lệch chỉ nâng dự báo trừ chỉ cập nhật tồn: -112
+RQ2: -16
+Độ nhạy: lợi ích cập nhật tồn khi tồn chậm đã cộng hàng vừa gửi (M0): +170
+Đã lưu experiment_1_cluster_02.csv và experiment_1_summary_cluster_02.csv.
+
+>>> 05_bootstrap_experiment_1.py --cluster cluster_02 --mode multi
+Cụm: cluster_02; chế độ: multi
+Số mã hàng: 295
+Số lượt bootstrap: 5,000
+               metric  estimate  ci_95_lower  ci_95_upper
+ rq1_m1_benefit_fresh       1.0       -31.02         38.0
+     m1_benefit_stale      17.0       -19.00         55.0
+rq2_fresh_minus_stale     -16.0       -43.00         11.0
+gap_forecast_vs_stock    -112.0      -163.00        -64.0
+
+Đã lưu: C:\visuelle-allocation 2\kết hợp\data\processed_restock\experiment_1_bootstrap_cluster_02.csv
+
+>>> 08_grid_lambda_mu.py --cluster cluster_02 --mode multi
+Cụm: cluster_02; chế độ: multi
+Đối chiếu với file 04: khớp cả 4 điểm (M0/M1 × tồn chậm/tồn mới).
+
+Tổng đơn vị thiếu, cung 50% (hàng: λ, cột: μ)
+mu    0.00  0.25  0.50  0.75  1.00
+lam                               
+0.00  2271  2221  2160  2078  2055
+0.25  2143  2097  2038  1962  1918
+0.50  2012  1952  1897  1835  1793
+0.75  1913  1869  1809  1747  1716
+1.00  1883  1809  1776  1706  1694
+
+Tổng đơn vị thiếu, cung 75% (hàng: λ, cột: μ)
+mu    0.00  0.25  0.50  0.75  1.00
+lam                               
+0.00  1011   972   941   899   882
+0.25   943   906   859   823   785
+0.50   866   819   770   721   699
+0.75   787   742   696   657   632
+1.00   763   702   670   636   617
+
+Tổng đơn vị thiếu, cung 100% (hàng: λ, cột: μ)
+mu    0.00  0.25  0.50  0.75  1.00
+lam                               
+0.00   401   372   346   332   305
+0.25   359   333   303   271   254
+0.50   303   265   244   216   199
+0.75   255   222   191   168   159
+1.00   237   193   172   157   147
+
+Số ca được chấm: 2,131; số mã hàng: 295
+Đã lưu experiment_1_grid_cluster_02.csv và experiment_1_grid_summary_cluster_02.csv.
+
+>>> 09_bootstrap_grid.py --cluster cluster_02 --mode multi
+Cụm: cluster_02; chế độ: multi
+Số mã hàng: 295; số lượt bootstrap: 5,000
+ supply                                 metric  lam  mu  estimate  ci_95_lower  ci_95_upper
+   0.50                                   gain  0.0 1.0    216.00       169.00       266.00
+   0.50                                   gain  1.0 0.0    388.00       300.00       485.00
+   0.50                                   gain  1.0 1.0    577.00       477.98       685.00
+   0.50                            interaction  1.0 1.0    -27.00       -71.00        16.00
+   0.50         forecast_minus_stock_same_dose  1.0 1.0    172.00       101.00       250.00
+   0.50 lambda_equivalent_to_full_stock_update  NaN 1.0      0.42         0.34         0.52
+   0.75                                   gain  0.0 1.0    129.00        85.00       174.00
+   0.75                                   gain  1.0 0.0    248.00       180.00       326.00
+   0.75                                   gain  1.0 1.0    394.00       304.00       490.00
+   0.75                            interaction  1.0 1.0     17.00       -22.00        57.00
+   0.75         forecast_minus_stock_same_dose  1.0 1.0    119.00        61.00       183.02
+   0.75 lambda_equivalent_to_full_stock_update  NaN 1.0      0.45         0.31         0.59
+   1.00                                   gain  0.0 1.0     96.00        63.00       137.00
+   1.00                                   gain  1.0 0.0    164.00       106.00       234.02
+   1.00                                   gain  1.0 1.0    254.00       178.00       340.02
+   1.00                            interaction  1.0 1.0     -6.00       -44.00        28.00
+   1.00         forecast_minus_stock_same_dose  1.0 1.0     68.00        27.00       115.00
+   1.00 lambda_equivalent_to_full_stock_update  NaN 1.0      0.49         0.38         0.65
+
+Đã lưu: C:\visuelle-allocation 2\kết hợp\data\processed_restock\experiment_1_grid_bootstrap_cluster_02.csv
+Đã lưu: C:\visuelle-allocation 2\kết hợp\data\processed_restock\experiment_1_grid_heatmap_cluster_02.png
+
+>>> 10_lag_experiment.py --cluster cluster_02 --mode multi
+Cụm: cluster_02; chế độ: multi
+Kiểm tra mô phỏng tồn: khớp file 04 (tồn đúng và tồn trễ 1 tuần).
+Số ca dùng chung cho cả 3 độ trễ: 2,131 (so với 2,131 ca của file 04).
+
+Cung 50%: ước lượng [khoảng tin cậy 95%], đơn vị thiếu giảm
+metric    stock_only_gain forecast_only_gain forecast_minus_stock_dose_1 forecast_minus_stock_dose_0.25 interaction_both_full lambda_equivalent_to_full_stock_update
+lag_weeks                                                                                                                                                           
+0                0 [0, 0]     361 [289, 442]              361 [289, 442]                 137 [104, 174]              0 [0, 0]                         không xác định
+1          216 [169, 266]     388 [300, 485]              172 [101, 250]                   78 [45, 113]         -27 [-71, 16]                      0.42 [0.34, 0.52]
+2          314 [245, 389]     342 [261, 432]               28 [-48, 107]                    24 [-1, 51]          19 [-36, 72]                      0.82 [0.59, 0.99]
+  Liều 0,25, trễ 0 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 1 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 2 tuần: chưa phân biệt được
+
+Cung 75%: ước lượng [khoảng tin cậy 95%], đơn vị thiếu giảm
+metric    stock_only_gain forecast_only_gain forecast_minus_stock_dose_1 forecast_minus_stock_dose_0.25 interaction_both_full lambda_equivalent_to_full_stock_update
+lag_weeks                                                                                                                                                           
+0                0 [0, 0]     265 [198, 340]              265 [198, 340]                   97 [69, 127]              0 [0, 0]                         không xác định
+1           129 [87, 173]     248 [178, 325]               119 [60, 183]                     29 [7, 52]          17 [-22, 56]                      0.45 [0.32, 0.59]
+2          203 [145, 268]     223 [153, 301]                20 [-47, 86]                   -2 [-25, 21]           42 [-6, 88]                      0.82 [0.59, 0.98]
+  Liều 0,25, trễ 0 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 1 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 2 tuần: chưa phân biệt được
+
+Cung 100%: ước lượng [khoảng tin cậy 95%], đơn vị thiếu giảm
+metric    stock_only_gain forecast_only_gain forecast_minus_stock_dose_1 forecast_minus_stock_dose_0.25 interaction_both_full lambda_equivalent_to_full_stock_update
+lag_weeks                                                                                                                                                           
+0                0 [0, 0]     158 [105, 216]              158 [105, 216]                    51 [33, 71]              0 [0, 0]                         không xác định
+1            96 [62, 136]     164 [105, 232]                68 [27, 113]                    13 [-3, 31]          -6 [-43, 29]                      0.49 [0.38, 0.66]
+2           150 [99, 212]      147 [92, 209]                -3 [-47, 41]                    5 [-14, 24]          11 [-21, 43]                         không xác định
+  Liều 0,25, trễ 0 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 1 tuần: chưa phân biệt được
+  Liều 0,25, trễ 2 tuần: chưa phân biệt được
+
+Đã lưu experiment_1_lag_bootstrap_cluster_02.csv và experiment_1_lag_grid_summary_cluster_02.csv.
+
+>>> 06_experiment_sync.py --mode multi
+Chế độ: multi
+known_arrivals: luân phiên trừ ưu tiên = +0 đơn vị thiếu
+unplanned_arrivals: luân phiên trừ ưu tiên = -4 đơn vị thiếu
+                                shortage  ending_stock  changed_rate  api_calls
+scenario           policy                                                      
+known_arrivals     full_sync       988.0      158560.0      0.000000        124
+                   no_api          988.0      158560.0      0.000000          0
+                   priority        988.0      158560.0      0.000000         62
+                   round_robin     988.0      158560.0      0.000000         62
+unplanned_arrivals full_sync       775.0      182805.0      0.013231        124
+                   no_api          763.0      182758.0      0.000000          0
+                   priority        775.0      182802.0      0.009703         62
+                   round_robin     771.0      182788.0      0.006910         62
+Đã lưu ba file kết quả thực nghiệm 2 (multi).
+
+>>> 07_bootstrap_experiment_2.py --mode multi
+          scenario  n_products  round_robin_minus_priority  ci_95_lower  ci_95_upper
+    known_arrivals         906                         0.0          0.0          0.0
+unplanned_arrivals         906                        -4.0        -12.0          3.0
+
+Đã lưu: C:\visuelle-allocation 2\kết hợp\data\processed_restock\experiment_2_bootstrap_pilot.csv
+
+>>> 04_experiment_allocation.py --cluster pilot --mode single
+Cụm pilot: cửa hàng 12, 30; tỷ lệ cung 75%
+Chế độ: ĐƠN KỲ (phụ), mỗi tuần lấy lại tồn từ bảng mô phỏng.
+Số dòng số bán bất thường trong bảng tuần: 126
+Số trường hợp được chấm: 6,802/6,985 (bỏ 0 ca sau chỗ đứt chuỗi)
+Số chuỗi (mã hàng): 906; độ dài chuỗi trung bình 7.5 tuần
+                          shortage  ending_stock  season_end_stock
+model stock_condition                                             
+m0    fresh_stock             96.0      173859.0           21176.0
+      stale_stock            100.0      173863.0           21176.0
+      stale_plus_shipped     101.0      173864.0           21176.0
+m1    fresh_stock             99.0      173862.0           21175.0
+      stale_stock            101.0      173864.0           21175.0
+      stale_plus_shipped     102.0      173865.0           21175.0
+RQ1: -3
+Lợi ích M1 khi dùng tồn chậm: -1
+Lợi ích cập nhật tồn khi dùng M0: +4
+Chênh lệch chỉ nâng dự báo trừ chỉ cập nhật tồn: -5
+RQ2: -2
+Độ nhạy: lợi ích cập nhật tồn khi tồn chậm đã cộng hàng vừa gửi (M0): +5
+Đã lưu experiment_1_single_pilot.csv và experiment_1_single_summary_pilot.csv.
+
+>>> 05_bootstrap_experiment_1.py --cluster pilot --mode single
+Cụm: pilot; chế độ: single
+Số mã hàng: 906
+Số lượt bootstrap: 5,000
+               metric  estimate  ci_95_lower  ci_95_upper
+ rq1_m1_benefit_fresh      -3.0         -9.0          2.0
+     m1_benefit_stale      -1.0         -7.0          4.0
+rq2_fresh_minus_stale      -2.0         -7.0          3.0
+gap_forecast_vs_stock      -5.0        -16.0          3.0
+
+Đã lưu: C:\visuelle-allocation 2\kết hợp\data\processed_restock\experiment_1_single_bootstrap_pilot.csv
+
+>>> 08_grid_lambda_mu.py --cluster pilot --mode single
+Cụm: pilot; chế độ: single
+Đối chiếu với file 04: khớp cả 4 điểm (M0/M1 × tồn chậm/tồn mới).
+
+Tổng đơn vị thiếu, cung 50% (hàng: λ, cột: μ)
+mu    0.00  0.25  0.50  0.75  1.00
+lam                               
+0.00   127   126   128   126   124
+0.25   125   120   120   121   118
+0.50   117   111   108   107   103
+0.75   103   102    94    90    88
+1.00    99    94    91    87    87
+
+Tổng đơn vị thiếu, cung 75% (hàng: λ, cột: μ)
+mu    0.00  0.25  0.50  0.75  1.00
+lam                               
+0.00   100    99   101    97    96
+0.25    96    91    92    93    90
+0.50    88    84    83    80    79
+0.75    78    72    69    64    64
+1.00    72    68    62    61    60
+
+Tổng đơn vị thiếu, cung 100% (hàng: λ, cột: μ)
+mu    0.00  0.25  0.50  0.75  1.00
+lam                               
+0.00    78    77    77    75    74
+0.25    76    74    72    71    71
+0.50    69    67    65    61    60
+0.75    56    52    50    47    48
+1.00    51    47    46    43    43
+
+Số ca được chấm: 6,802; số mã hàng: 906
+Đã lưu experiment_1_single_grid_pilot.csv và experiment_1_single_grid_summary_pilot.csv.
+
+>>> 09_bootstrap_grid.py --cluster pilot --mode single
+Cụm: pilot; chế độ: single
+Số mã hàng: 906; số lượt bootstrap: 5,000
+ supply                                 metric  lam  mu  estimate  ci_95_lower  ci_95_upper
+   0.50                                   gain  0.0 1.0      3.00        -5.00        11.00
+   0.50                                   gain  1.0 0.0     28.00        14.00        44.00
+   0.50                                   gain  1.0 1.0     40.00        24.00        57.00
+   0.50                            interaction  1.0 1.0      9.00         0.00        18.00
+   0.50         forecast_minus_stock_same_dose  1.0 1.0     25.00        10.00        42.00
+   0.50 lambda_equivalent_to_full_stock_update  NaN 1.0      0.28         0.00         0.56
+   0.75                                   gain  0.0 1.0      4.00        -3.00        11.00
+   0.75                                   gain  1.0 0.0     28.00        14.00        45.00
+   0.75                                   gain  1.0 1.0     40.00        22.00        60.00
+   0.75                            interaction  1.0 1.0      8.00         1.00        17.00
+   0.75         forecast_minus_stock_same_dose  1.0 1.0     24.00         9.00        41.00
+   0.75 lambda_equivalent_to_full_stock_update  NaN 1.0      0.25         0.00         0.56
+   1.00                                   gain  0.0 1.0      4.00        -2.00        12.00
+   1.00                                   gain  1.0 0.0     27.00        12.00        46.00
+   1.00                                   gain  1.0 1.0     35.00        17.00        56.00
+   1.00                            interaction  1.0 1.0      4.00        -3.00        12.00
+   1.00         forecast_minus_stock_same_dose  1.0 1.0     23.00         7.98        42.00
+   1.00 lambda_equivalent_to_full_stock_update  NaN 1.0      0.32         0.00         0.56
+
+Đã lưu: C:\visuelle-allocation 2\kết hợp\data\processed_restock\experiment_1_single_grid_bootstrap_pilot.csv
+Đã lưu: C:\visuelle-allocation 2\kết hợp\data\processed_restock\experiment_1_single_grid_heatmap_pilot.png
+
+>>> 10_lag_experiment.py --cluster pilot --mode single
+Cụm: pilot; chế độ: single
+Kiểm tra mô phỏng tồn: khớp file 04 (tồn đúng và tồn trễ 1 tuần).
+Số ca dùng chung cho cả 3 độ trễ: 6,802 (so với 6,802 ca của file 04).
+
+Cung 50%: ước lượng [khoảng tin cậy 95%], đơn vị thiếu giảm
+metric    stock_only_gain forecast_only_gain forecast_minus_stock_dose_1 forecast_minus_stock_dose_0.25 interaction_both_full lambda_equivalent_to_full_stock_update
+lag_weeks                                                                                                                                                           
+0                0 [0, 0]        37 [22, 54]                 37 [22, 54]                      6 [2, 11]              0 [0, 0]                         không xác định
+1              3 [-5, 11]        28 [14, 44]                 25 [10, 42]                      1 [-3, 5]             9 [0, 18]                      0.28 [0.08, 0.56]
+2              15 [4, 28]        34 [16, 57]                  19 [4, 35]                     11 [2, 22]            3 [-9, 15]                      0.25 [0.10, 0.56]
+  Liều 0,25, trễ 0 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 1 tuần: chưa phân biệt được
+  Liều 0,25, trễ 2 tuần: dự báo hơn tồn
+
+Cung 75%: ước lượng [khoảng tin cậy 95%], đơn vị thiếu giảm
+metric    stock_only_gain forecast_only_gain forecast_minus_stock_dose_1 forecast_minus_stock_dose_0.25 interaction_both_full lambda_equivalent_to_full_stock_update
+lag_weeks                                                                                                                                                           
+0                0 [0, 0]        36 [19, 54]                 36 [19, 54]                      6 [2, 11]              0 [0, 0]                         không xác định
+1              4 [-3, 12]        28 [14, 44]                  24 [9, 40]                      3 [-2, 9]             8 [1, 17]                      0.25 [0.05, 0.57]
+2              10 [3, 20]        29 [13, 47]                  19 [2, 36]                     14 [4, 28]            7 [-1, 16]                      0.17 [0.05, 0.69]
+  Liều 0,25, trễ 0 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 1 tuần: chưa phân biệt được
+  Liều 0,25, trễ 2 tuần: dự báo hơn tồn
+
+Cung 100%: ước lượng [khoảng tin cậy 95%], đơn vị thiếu giảm
+metric    stock_only_gain forecast_only_gain forecast_minus_stock_dose_1 forecast_minus_stock_dose_0.25 interaction_both_full lambda_equivalent_to_full_stock_update
+lag_weeks                                                                                                                                                           
+0                0 [0, 0]        31 [14, 51]                 31 [14, 51]                       3 [0, 7]              0 [0, 0]                         không xác định
+1              4 [-1, 12]        27 [11, 46]                  23 [8, 41]                      1 [-2, 5]            4 [-3, 12]                      0.32 [0.08, 0.57]
+2              11 [2, 24]         23 [8, 41]                 12 [-6, 31]                     12 [3, 23]            8 [-1, 18]                      0.23 [0.05, 0.97]
+  Liều 0,25, trễ 0 tuần: chưa phân biệt được
+  Liều 0,25, trễ 1 tuần: chưa phân biệt được
+  Liều 0,25, trễ 2 tuần: dự báo hơn tồn
+
+Đã lưu experiment_1_single_lag_bootstrap_pilot.csv và experiment_1_single_lag_grid_summary_pilot.csv.
+
+>>> 04_experiment_allocation.py --cluster cluster_01 --mode single
+Cụm cluster_01: cửa hàng 3, 12, 30, 36; tỷ lệ cung 75%
+Chế độ: ĐƠN KỲ (phụ), mỗi tuần lấy lại tồn từ bảng mô phỏng.
+Số dòng số bán bất thường trong bảng tuần: 274
+Số trường hợp được chấm: 2,930/3,062 (bỏ 0 ca sau chỗ đứt chuỗi)
+Số chuỗi (mã hàng): 425; độ dài chuỗi trung bình 6.9 tuần
+                          shortage  ending_stock  season_end_stock
+model stock_condition                                             
+m0    fresh_stock             88.0      159693.0           22118.0
+      stale_stock             93.0      159698.0           22118.0
+      stale_plus_shipped      96.0      159701.0           22118.0
+m1    fresh_stock             94.0      159699.0           22118.0
+      stale_stock             95.0      159700.0           22118.0
+      stale_plus_shipped      98.0      159703.0           22118.0
+RQ1: -6
+Lợi ích M1 khi dùng tồn chậm: -2
+Lợi ích cập nhật tồn khi dùng M0: +5
+Chênh lệch chỉ nâng dự báo trừ chỉ cập nhật tồn: -7
+RQ2: -4
+Độ nhạy: lợi ích cập nhật tồn khi tồn chậm đã cộng hàng vừa gửi (M0): +8
+Đã lưu experiment_1_single_cluster_01.csv và experiment_1_single_summary_cluster_01.csv.
+
+>>> 05_bootstrap_experiment_1.py --cluster cluster_01 --mode single
+Cụm: cluster_01; chế độ: single
+Số mã hàng: 425
+Số lượt bootstrap: 5,000
+               metric  estimate  ci_95_lower  ci_95_upper
+ rq1_m1_benefit_fresh      -6.0        -14.0          1.0
+     m1_benefit_stale      -2.0         -7.0          3.0
+rq2_fresh_minus_stale      -4.0        -12.0          3.0
+gap_forecast_vs_stock      -7.0        -16.0          1.0
+
+Đã lưu: C:\visuelle-allocation 2\kết hợp\data\processed_restock\experiment_1_single_bootstrap_cluster_01.csv
+
+>>> 08_grid_lambda_mu.py --cluster cluster_01 --mode single
+Cụm: cluster_01; chế độ: single
+Đối chiếu với file 04: khớp cả 4 điểm (M0/M1 × tồn chậm/tồn mới).
+
+Tổng đơn vị thiếu, cung 50% (hàng: λ, cột: μ)
+mu    0.00  0.25  0.50  0.75  1.00
+lam                               
+0.00   121   121   120   113   108
+0.25   112   108   107    98    95
+0.50    99    91    83    77    73
+0.75    73    69    59    46    42
+1.00    61    51    45    37    30
+
+Tổng đơn vị thiếu, cung 75% (hàng: λ, cột: μ)
+mu    0.00  0.25  0.50  0.75  1.00
+lam                               
+0.00    93    93    94    92    88
+0.25    88    84    84    77    72
+0.50    71    65    60    54    53
+0.75    48    40    32    25    24
+1.00    35    28    21    14    11
+
+Tổng đơn vị thiếu, cung 100% (hàng: λ, cột: μ)
+mu    0.00  0.25  0.50  0.75  1.00
+lam                               
+0.00    70    69    71    70    69
+0.25    63    61    62    61    57
+0.50    50    45    42    38    37
+0.75    30    24    19    14    14
+1.00    18    12     7     4     4
+
+Số ca được chấm: 2,930; số mã hàng: 425
+Đã lưu experiment_1_single_grid_cluster_01.csv và experiment_1_single_grid_summary_cluster_01.csv.
+
+>>> 09_bootstrap_grid.py --cluster cluster_01 --mode single
+Cụm: cluster_01; chế độ: single
+Số mã hàng: 425; số lượt bootstrap: 5,000
+ supply                                 metric  lam  mu  estimate  ci_95_lower  ci_95_upper
+   0.50                                   gain  0.0 1.0     13.00         3.00        23.00
+   0.50                                   gain  1.0 0.0     60.00        33.00        91.00
+   0.50                                   gain  1.0 1.0     91.00        59.00       127.00
+   0.50                            interaction  1.0 1.0     18.00         6.00        33.00
+   0.50         forecast_minus_stock_same_dose  1.0 1.0     47.00        20.00        78.00
+   0.50 lambda_equivalent_to_full_stock_update  NaN 1.0      0.33         0.08         0.54
+   0.75                                   gain  0.0 1.0      5.00        -5.00        14.00
+   0.75                                   gain  1.0 0.0     58.00        30.00        90.00
+   0.75                                   gain  1.0 1.0     82.00        48.00       121.00
+   0.75                            interaction  1.0 1.0     19.00         5.00        37.00
+   0.75         forecast_minus_stock_same_dose  1.0 1.0     53.00        26.00        84.00
+   0.75 lambda_equivalent_to_full_stock_update  NaN 1.0      0.25         0.00         0.40
+   1.00                                   gain  0.0 1.0      1.00        -8.00         9.00
+   1.00                                   gain  1.0 0.0     52.00        27.00        83.00
+   1.00                                   gain  1.0 1.0     66.00        37.00       101.00
+   1.00                            interaction  1.0 1.0     13.00         1.00        28.00
+   1.00         forecast_minus_stock_same_dose  1.0 1.0     51.00        26.00        81.00
+   1.00 lambda_equivalent_to_full_stock_update  NaN 1.0      0.04         0.00         0.31
+
+Đã lưu: C:\visuelle-allocation 2\kết hợp\data\processed_restock\experiment_1_single_grid_bootstrap_cluster_01.csv
+Đã lưu: C:\visuelle-allocation 2\kết hợp\data\processed_restock\experiment_1_single_grid_heatmap_cluster_01.png
+
+>>> 10_lag_experiment.py --cluster cluster_01 --mode single
+Cụm: cluster_01; chế độ: single
+Kiểm tra mô phỏng tồn: khớp file 04 (tồn đúng và tồn trễ 1 tuần).
+Số ca dùng chung cho cả 3 độ trễ: 2,930 (so với 2,930 ca của file 04).
+
+Cung 50%: ước lượng [khoảng tin cậy 95%], đơn vị thiếu giảm
+metric    stock_only_gain forecast_only_gain forecast_minus_stock_dose_1 forecast_minus_stock_dose_0.25 interaction_both_full lambda_equivalent_to_full_stock_update
+lag_weeks                                                                                                                                                           
+0                0 [0, 0]       78 [48, 112]                78 [48, 112]                     13 [6, 21]              0 [0, 0]                         không xác định
+1              13 [3, 23]        60 [33, 91]                 47 [20, 78]                      9 [3, 17]            18 [6, 33]                      0.33 [0.09, 0.54]
+2              16 [6, 28]        40 [18, 66]                  24 [1, 51]                     11 [2, 24]           38 [20, 59]                      0.30 [0.10, 0.71]
+  Liều 0,25, trễ 0 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 1 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 2 tuần: dự báo hơn tồn
+
+Cung 75%: ước lượng [khoảng tin cậy 95%], đơn vị thiếu giảm
+metric    stock_only_gain forecast_only_gain forecast_minus_stock_dose_1 forecast_minus_stock_dose_0.25 interaction_both_full lambda_equivalent_to_full_stock_update
+lag_weeks                                                                                                                                                           
+0                0 [0, 0]       77 [45, 117]                77 [45, 117]                     16 [8, 24]              0 [0, 0]                         không xác định
+1              5 [-5, 14]        58 [31, 90]                 53 [26, 85]                      5 [1, 10]            19 [5, 37]                      0.25 [0.05, 0.40]
+2              3 [-7, 12]        42 [17, 75]                 39 [13, 74]                     11 [1, 26]           35 [17, 57]                      0.08 [0.02, 0.50]
+  Liều 0,25, trễ 0 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 1 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 2 tuần: dự báo hơn tồn
+
+Cung 100%: ước lượng [khoảng tin cậy 95%], đơn vị thiếu giảm
+metric    stock_only_gain forecast_only_gain forecast_minus_stock_dose_1 forecast_minus_stock_dose_0.25 interaction_both_full lambda_equivalent_to_full_stock_update
+lag_weeks                                                                                                                                                           
+0                0 [0, 0]       65 [36, 100]                65 [36, 100]                     12 [5, 19]              0 [0, 0]                         không xác định
+1               1 [-8, 9]        52 [26, 82]                 51 [26, 80]                      6 [2, 11]            13 [1, 28]                      0.04 [0.03, 0.31]
+2               1 [-7, 8]        33 [11, 63]                  32 [9, 62]                     12 [2, 27]           32 [15, 51]                      0.02 [0.01, 0.52]
+  Liều 0,25, trễ 0 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 1 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 2 tuần: dự báo hơn tồn
+
+Đã lưu experiment_1_single_lag_bootstrap_cluster_01.csv và experiment_1_single_lag_grid_summary_cluster_01.csv.
+
+>>> 04_experiment_allocation.py --cluster cluster_02 --mode single
+Cụm cluster_02: cửa hàng 18, 19, 46, 47; tỷ lệ cung 75%
+Chế độ: ĐƠN KỲ (phụ), mỗi tuần lấy lại tồn từ bảng mô phỏng.
+Số dòng số bán bất thường trong bảng tuần: 296
+Số trường hợp được chấm: 2,131/2,201 (bỏ 0 ca sau chỗ đứt chuỗi)
+Số chuỗi (mã hàng): 295; độ dài chuỗi trung bình 7.2 tuần
+                          shortage  ending_stock  season_end_stock
+model stock_condition                                             
+m0    fresh_stock             67.0       95556.0           12429.0
+      stale_stock             76.0       95565.0           12432.0
+      stale_plus_shipped      79.0       95568.0           12432.0
+m1    fresh_stock             73.0       95562.0           12429.0
+      stale_stock             81.0       95570.0           12432.0
+      stale_plus_shipped      83.0       95572.0           12432.0
+RQ1: -6
+Lợi ích M1 khi dùng tồn chậm: -5
+Lợi ích cập nhật tồn khi dùng M0: +9
+Chênh lệch chỉ nâng dự báo trừ chỉ cập nhật tồn: -14
+RQ2: -1
+Độ nhạy: lợi ích cập nhật tồn khi tồn chậm đã cộng hàng vừa gửi (M0): +12
+Đã lưu experiment_1_single_cluster_02.csv và experiment_1_single_summary_cluster_02.csv.
+
+>>> 05_bootstrap_experiment_1.py --cluster cluster_02 --mode single
+Cụm: cluster_02; chế độ: single
+Số mã hàng: 295
+Số lượt bootstrap: 5,000
+               metric  estimate  ci_95_lower  ci_95_upper
+ rq1_m1_benefit_fresh      -6.0        -15.0          1.0
+     m1_benefit_stale      -5.0        -14.0          1.0
+rq2_fresh_minus_stale      -1.0         -7.0          4.0
+gap_forecast_vs_stock     -14.0        -29.0         -2.0
+
+Đã lưu: C:\visuelle-allocation 2\kết hợp\data\processed_restock\experiment_1_single_bootstrap_cluster_02.csv
+
+>>> 08_grid_lambda_mu.py --cluster cluster_02 --mode single
+Cụm: cluster_02; chế độ: single
+Đối chiếu với file 04: khớp cả 4 điểm (M0/M1 × tồn chậm/tồn mới).
+
+Tổng đơn vị thiếu, cung 50% (hàng: λ, cột: μ)
+mu    0.00  0.25  0.50  0.75  1.00
+lam                               
+0.00    98    96    95    87    88
+0.25    91    87    83    79    76
+0.50    80    75    71    63    59
+0.75    69    63    58    50    40
+1.00    65    51    49    40    37
+
+Tổng đơn vị thiếu, cung 75% (hàng: λ, cột: μ)
+mu    0.00  0.25  0.50  0.75  1.00
+lam                               
+0.00    76    72    71    67    67
+0.25    66    64    59    55    53
+0.50    53    49    44    39    36
+0.75    38    34    33    27    24
+1.00    34    29    26    23    23
+
+Tổng đơn vị thiếu, cung 100% (hàng: λ, cột: μ)
+mu    0.00  0.25  0.50  0.75  1.00
+lam                               
+0.00    54    52    49    45    45
+0.25    46    44    40    36    35
+0.50    38    31    28    25    24
+0.75    25    19    18    18    16
+1.00    20    15    15    14    14
+
+Số ca được chấm: 2,131; số mã hàng: 295
+Đã lưu experiment_1_single_grid_cluster_02.csv và experiment_1_single_grid_summary_cluster_02.csv.
+
+>>> 09_bootstrap_grid.py --cluster cluster_02 --mode single
+Cụm: cluster_02; chế độ: single
+Số mã hàng: 295; số lượt bootstrap: 5,000
+ supply                                 metric  lam  mu  estimate  ci_95_lower  ci_95_upper
+   0.50                                   gain  0.0 1.0     10.00         1.00        20.00
+   0.50                                   gain  1.0 0.0     33.00        13.00        61.00
+   0.50                                   gain  1.0 1.0     61.00        35.00        92.00
+   0.50                            interaction  1.0 1.0     18.00         6.00        32.00
+   0.50         forecast_minus_stock_same_dose  1.0 1.0     23.00         2.00        50.00
+   0.50 lambda_equivalent_to_full_stock_update  NaN 1.0      0.32         0.07         0.69
+   0.75                                   gain  0.0 1.0      9.00         1.00        18.00
+   0.75                                   gain  1.0 0.0     42.00        18.00        74.00
+   0.75                                   gain  1.0 1.0     53.00        26.00        88.00
+   0.75                            interaction  1.0 1.0      2.00        -8.00        12.00
+   0.75         forecast_minus_stock_same_dose  1.0 1.0     33.00        11.00        62.00
+   0.75 lambda_equivalent_to_full_stock_update  NaN 1.0      0.22         0.06         0.42
+   1.00                                   gain  0.0 1.0      9.00         3.00        16.00
+   1.00                                   gain  1.0 0.0     34.00        13.00        64.00
+   1.00                                   gain  1.0 1.0     40.00        16.00        75.00
+   1.00                            interaction  1.0 1.0     -3.00        -8.00         2.00
+   1.00         forecast_minus_stock_same_dose  1.0 1.0     25.00         6.00        51.00
+   1.00 lambda_equivalent_to_full_stock_update  NaN 1.0      0.28         0.12         0.58
+
+Đã lưu: C:\visuelle-allocation 2\kết hợp\data\processed_restock\experiment_1_single_grid_bootstrap_cluster_02.csv
+Đã lưu: C:\visuelle-allocation 2\kết hợp\data\processed_restock\experiment_1_single_grid_heatmap_cluster_02.png
+
+>>> 10_lag_experiment.py --cluster cluster_02 --mode single
+Cụm: cluster_02; chế độ: single
+Kiểm tra mô phỏng tồn: khớp file 04 (tồn đúng và tồn trễ 1 tuần).
+Số ca dùng chung cho cả 3 độ trễ: 2,131 (so với 2,131 ca của file 04).
+
+Cung 50%: ước lượng [khoảng tin cậy 95%], đơn vị thiếu giảm
+metric    stock_only_gain forecast_only_gain forecast_minus_stock_dose_1 forecast_minus_stock_dose_0.25 interaction_both_full lambda_equivalent_to_full_stock_update
+lag_weeks                                                                                                                                                           
+0                0 [0, 0]        51 [26, 80]                 51 [26, 80]                     12 [3, 24]              0 [0, 0]                         không xác định
+1              10 [1, 20]        33 [13, 61]                  23 [2, 50]                      5 [0, 11]            18 [6, 32]                      0.32 [0.08, 0.69]
+2              18 [5, 33]         27 [4, 59]                 9 [-15, 36]                     3 [-4, 10]           24 [11, 39]                      0.54 [0.13, 1.00]
+  Liều 0,25, trễ 0 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 1 tuần: chưa phân biệt được
+  Liều 0,25, trễ 2 tuần: chưa phân biệt được
+
+Cung 75%: ước lượng [khoảng tin cậy 95%], đơn vị thiếu giảm
+metric    stock_only_gain forecast_only_gain forecast_minus_stock_dose_1 forecast_minus_stock_dose_0.25 interaction_both_full lambda_equivalent_to_full_stock_update
+lag_weeks                                                                                                                                                           
+0                0 [0, 0]        44 [20, 74]                 44 [20, 74]                     14 [5, 26]              0 [0, 0]                         không xác định
+1               9 [1, 18]        42 [18, 74]                 33 [12, 61]                      6 [0, 13]            2 [-8, 12]                      0.23 [0.06, 0.42]
+2              12 [1, 26]         25 [4, 56]                 13 [-7, 36]                      7 [0, 16]            19 [8, 31]                      0.39 [0.06, 0.92]
+  Liều 0,25, trễ 0 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 1 tuần: chưa phân biệt được
+  Liều 0,25, trễ 2 tuần: chưa phân biệt được
+
+Cung 100%: ước lượng [khoảng tin cậy 95%], đơn vị thiếu giảm
+metric    stock_only_gain forecast_only_gain forecast_minus_stock_dose_1 forecast_minus_stock_dose_0.25 interaction_both_full lambda_equivalent_to_full_stock_update
+lag_weeks                                                                                                                                                           
+0                0 [0, 0]        31 [10, 60]                 31 [10, 60]                     10 [3, 20]              0 [0, 0]                         không xác định
+1               9 [3, 17]        34 [13, 63]                  25 [6, 50]                      6 [1, 12]            -3 [-8, 2]                      0.28 [0.12, 0.59]
+2              11 [2, 22]         19 [1, 47]                  8 [-9, 29]                     4 [-1, 12]            12 [3, 23]                      0.57 [0.12, 1.00]
+  Liều 0,25, trễ 0 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 1 tuần: dự báo hơn tồn
+  Liều 0,25, trễ 2 tuần: chưa phân biệt được
+
+Đã lưu experiment_1_single_lag_bootstrap_cluster_02.csv và experiment_1_single_lag_grid_summary_cluster_02.csv.
+
+>>> 06_experiment_sync.py --mode single
+Chế độ: single
+known_arrivals: luân phiên trừ ưu tiên = +0 đơn vị thiếu
+unplanned_arrivals: luân phiên trừ ưu tiên = +0 đơn vị thiếu
+                                shortage  ending_stock  changed_rate  api_calls
+scenario           policy                                                      
+known_arrivals     full_sync        99.0      173862.0      0.000000        124
+                   no_api           99.0      173862.0      0.000000          0
+                   priority         99.0      173862.0      0.000000         62
+                   round_robin      99.0      173862.0      0.000000         62
+unplanned_arrivals full_sync        89.0      179388.0      0.002205        124
+                   no_api           89.0      179388.0      0.000000          0
+                   priority         89.0      179388.0      0.001323         62
+                   round_robin      89.0      179388.0      0.000882         62
+Đã lưu ba file kết quả thực nghiệm 2 (single).
+
+>>> 07_bootstrap_experiment_2.py --mode single
+          scenario  n_products  round_robin_minus_priority  ci_95_lower  ci_95_upper
+    known_arrivals         906                         0.0          0.0          0.0
+unplanned_arrivals         906                         0.0          0.0          0.0
+
+Đã lưu: C:\visuelle-allocation 2\kết hợp\data\processed_restock\experiment_2_single_bootstrap_pilot.csv
+
+>>> 12_compare_single_multi.py 
+1) Kiểm tra cài đặt (đạt nếu lệch = 0, sai = 0)
+   cluster  first_week_rows  first_week_mismatch  later_rows  balance_errors  later_rows_with_different_stock
+     pilot            10872                    0       70752               0                            66741
+cluster_01            10200                    0       60120               0                            57109
+cluster_02             7080                    0       44064               0                            41426
+
+2) Phân tách: đa kỳ = đơn kỳ + phần tích lũy (đơn vị thiếu giảm; [khoảng tin cậy 95%])
+
+pilot
+                                             chỉ số đơn kỳ (phụ)          tích lũy     đa kỳ (chính)          đa kỳ  % lượt > 0
+                    M1 lợi hơn M0 khi tồn mới (RQ1)   -3 [-9, 2]      -37 [-82, 9]      -40 [-85, 6] chưa phân biệt           4
+                         M1 lợi hơn M0 khi tồn chậm   -1 [-7, 4]   -69 [-115, -23]   -70 [-116, -25]          âm rõ           0
+                   Lợi ích cập nhật tồn khi dùng M0  +4 [-3, 12]    +116 [73, 159]    +120 [78, 161]       dương rõ         100
+                   Lợi ích cập nhật tồn khi dùng M1   +2 [-2, 7]   +148 [110, 189]   +150 [111, 191]       dương rõ         100
+            Dự báo − cập nhật tồn (+ là dự báo hơn)  -5 [-16, 3] -185 [-255, -118] -190 [-260, -123]          âm rõ           0
+                                                RQ2   -2 [-7, 3]       +32 [4, 62]       +30 [2, 60]       dương rõ          98
+Độ nhạy: cập nhật tồn (M0) khi đã biết hàng vừa gửi   +5 [0, 11]   +278 [194, 365]   +283 [198, 370]       dương rõ         100
+       TN2: luân phiên − ưu tiên (+ là ưu tiên hơn)    +0 [0, 0]       -4 [-12, 3]       -4 [-12, 3] chưa phân biệt          11
+                   TN2: không API − đồng bộ toàn bộ    +0 [0, 0]     -12 [-21, -4]     -12 [-21, -4]          âm rõ           0
+
+cluster_01
+                                             chỉ số đơn kỳ (phụ)          tích lũy     đa kỳ (chính)          đa kỳ  % lượt > 0
+                    M1 lợi hơn M0 khi tồn mới (RQ1)  -6 [-14, 1]     -59 [-116, 2]    -65 [-124, -4]          âm rõ           2
+                         M1 lợi hơn M0 khi tồn chậm   -2 [-7, 3]    -49 [-108, 11]     -51 [-110, 9] chưa phân biệt           4
+                   Lợi ích cập nhật tồn khi dùng M0  +5 [-5, 14]   +247 [181, 315]   +252 [186, 322]       dương rõ         100
+                   Lợi ích cập nhật tồn khi dùng M1   +1 [-7, 9]   +237 [177, 300]   +238 [178, 302]       dương rõ         100
+            Dự báo − cập nhật tồn (+ là dự báo hơn)  -7 [-16, 2] -296 [-384, -206] -303 [-392, -213]          âm rõ           0
+                                                RQ2  -4 [-12, 3]     -10 [-54, 35]     -14 [-58, 31] chưa phân biệt          26
+Độ nhạy: cập nhật tồn (M0) khi đã biết hàng vừa gửi   +8 [1, 16]   +433 [320, 550]   +441 [327, 560]       dương rõ         100
+
+cluster_02
+                                             chỉ số  đơn kỳ (phụ)        tích lũy    đa kỳ (chính)          đa kỳ  % lượt > 0
+                    M1 lợi hơn M0 khi tồn mới (RQ1)   -6 [-15, 1]    +7 [-29, 50]     +1 [-31, 38] chưa phân biệt          49
+                         M1 lợi hơn M0 khi tồn chậm   -5 [-16, 1]   +22 [-16, 67]    +17 [-18, 56] chưa phân biệt          80
+                   Lợi ích cập nhật tồn khi dùng M0    +9 [1, 18]  +120 [76, 166]   +129 [86, 175]       dương rõ         100
+                   Lợi ích cập nhật tồn khi dùng M1   +8 [-1, 18]  +105 [72, 140]   +113 [81, 147]       dương rõ         100
+            Dự báo − cập nhật tồn (+ là dự báo hơn) -14 [-31, -1] -98 [-152, -40] -112 [-162, -62]          âm rõ           0
+                                                RQ2    -1 [-7, 4]   -15 [-42, 12]    -16 [-43, 11] chưa phân biệt          11
+Độ nhạy: cập nhật tồn (M0) khi đã biết hàng vừa gửi   +12 [3, 22]  +158 [95, 221]  +170 [109, 234]       dương rõ         100
+
+Đã lưu comparison_checks.csv và comparison_single_multi.csv.

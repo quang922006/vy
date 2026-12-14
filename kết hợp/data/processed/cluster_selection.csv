@@ -1,0 +1,6 @@
+cluster,stores,train_cases,test_cases,test_products,meets_threshold
+1,3 12 30 36,5430,3062,435,True
+2,18 19 46 47,5036,2201,299,True
+3,10 13 22 29,3039,1741,249,False
+4,2 20 43 56,2681,1278,181,False
+5,8 35 41 65,2216,1328,194,False

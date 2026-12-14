@@ -1,0 +1,7 @@
+model,stock_condition,shortage,ending_stock,season_end_stock
+m0,fresh_stock,67.0,95556.0,12429.0
+m0,stale_stock,76.0,95565.0,12432.0
+m0,stale_plus_shipped,79.0,95568.0,12432.0
+m1,fresh_stock,73.0,95562.0,12429.0
+m1,stale_stock,81.0,95570.0,12432.0
+m1,stale_plus_shipped,83.0,95572.0,12432.0

@@ -1,0 +1,24 @@
+cluster,metric,label,n_products,single_estimate,single_ci_lower,single_ci_upper,single_verdict,multi_estimate,multi_ci_lower,multi_ci_upper,multi_verdict,multi_share_positive,cumulative_estimate,cumulative_ci_lower,cumulative_ci_upper,cumulative_verdict
+pilot,rq1_m1_benefit_fresh,M1 lợi hơn M0 khi tồn mới (RQ1),906,645.0,536.0,760.0249999999996,dương rõ,247.0,187.0,306.0,dương rõ,1.0,-398.0,-494.0,-309.0,âm rõ
+pilot,m1_benefit_stale,M1 lợi hơn M0 khi tồn chậm,906,673.0,560.0,789.0,dương rõ,417.0,343.0,492.0,dương rõ,1.0,-256.0,-352.0,-162.0,âm rõ
+pilot,stock_update_m0,Lợi ích cập nhật tồn khi dùng M0,906,253.0,210.0,297.0,dương rõ,381.0,317.0,447.0,dương rõ,1.0,128.0,60.0,200.0,dương rõ
+pilot,stock_update_m1,Lợi ích cập nhật tồn khi dùng M1,906,225.0,178.97500000000002,271.0,dương rõ,211.0,167.0,256.0,dương rõ,1.0,-14.0,-67.02499999999999,40.0,chưa phân biệt
+pilot,forecast_minus_stock,Dự báo − cập nhật tồn (+ là dự báo hơn),906,420.0,301.975,544.0,dương rõ,36.0,-33.0,105.0,chưa phân biệt,0.8342,-384.0,-492.025,-282.0,âm rõ
+pilot,rq2_fresh_minus_stale,RQ2,906,-28.0,-70.0,15.0,chưa phân biệt,-170.0,-227.0,-114.0,âm rõ,0.0,-142.0,-207.0,-79.0,âm rõ
+pilot,stock_update_m0_if_shipped_known,Độ nhạy: cập nhật tồn (M0) khi đã biết hàng vừa gửi,906,-10.0,-90.0,68.0,chưa phân biệt,5.0,-70.02499999999999,84.0,chưa phân biệt,0.5428,15.0,-73.0,103.0,chưa phân biệt
+cluster_01,rq1_m1_benefit_fresh,M1 lợi hơn M0 khi tồn mới (RQ1),425,945.0,783.0,1105.0,dương rõ,242.0,163.97500000000002,320.0,dương rõ,1.0,-703.0,-843.0,-567.0,âm rõ
+cluster_01,m1_benefit_stale,M1 lợi hơn M0 khi tồn chậm,425,986.0,821.0,1151.0,dương rõ,557.0,456.975,659.0,dương rõ,1.0,-429.0,-559.0,-300.0,âm rõ
+cluster_01,stock_update_m0,Lợi ích cập nhật tồn khi dùng M0,425,344.0,282.0,407.0,dương rõ,627.0,550.0,703.0249999999996,dương rõ,1.0,283.0,196.0,372.0,dương rõ
+cluster_01,stock_update_m1,Lợi ích cập nhật tồn khi dùng M1,425,303.0,243.0,365.0,dương rõ,312.0,257.0,368.02499999999964,dương rõ,1.0,9.0,-63.0,79.0,chưa phân biệt
+cluster_01,forecast_minus_stock,Dự báo − cập nhật tồn (+ là dự báo hơn),425,642.0,467.975,809.0,dương rõ,-70.0,-162.0,18.0,chưa phân biệt,0.0596,-712.0,-868.0,-556.0,âm rõ
+cluster_01,rq2_fresh_minus_stale,RQ2,425,-41.0,-102.0,19.0,chưa phân biệt,-315.0,-388.0,-243.97500000000036,âm rõ,0.0,-274.0,-359.0,-190.0,âm rõ
+cluster_01,stock_update_m0_if_shipped_known,Độ nhạy: cập nhật tồn (M0) khi đã biết hàng vừa gửi,425,-98.0,-200.02499999999998,1.0,chưa phân biệt,233.0,129.0,340.0,dương rõ,1.0,331.0,205.0,464.0,dương rõ
+cluster_02,rq1_m1_benefit_fresh,M1 lợi hơn M0 khi tồn mới (RQ1),295,652.0,537.975,772.0,dương rõ,210.0,162.97500000000002,264.0,dương rõ,1.0,-442.0,-535.0,-351.0,âm rõ
+cluster_02,m1_benefit_stale,M1 lợi hơn M0 khi tồn chậm,295,692.0,574.0,817.0,dương rõ,393.0,326.0,462.0,dương rõ,1.0,-299.0,-384.0,-216.0,âm rõ
+cluster_02,stock_update_m0,Lợi ích cập nhật tồn khi dùng M0,295,203.0,155.0,251.0,dương rõ,405.0,347.0,461.0,dương rõ,1.0,202.0,136.0,267.02499999999964,dương rõ
+cluster_02,stock_update_m1,Lợi ích cập nhật tồn khi dùng M1,295,163.0,113.0,213.0,dương rõ,222.0,183.0,261.0,dương rõ,1.0,59.0,5.0,115.0,dương rõ
+cluster_02,forecast_minus_stock,Dự báo − cập nhật tồn (+ là dự báo hơn),295,489.0,367.0,618.0,dương rõ,-12.0,-69.0,50.0,chưa phân biệt,0.3458,-501.0,-607.025,-399.0,âm rõ
+cluster_02,rq2_fresh_minus_stale,RQ2,295,-40.0,-88.0,6.0,chưa phân biệt,-183.0,-236.0,-131.0,âm rõ,0.0,-143.0,-208.0,-79.0,âm rõ
+cluster_02,stock_update_m0_if_shipped_known,Độ nhạy: cập nhật tồn (M0) khi đã biết hàng vừa gửi,295,-162.0,-247.0,-78.0,âm rõ,-29.0,-99.0,37.0,chưa phân biệt,0.2002,133.0,51.97500000000001,215.0,dương rõ
+pilot,exp2_round_robin_minus_priority,TN2: luân phiên − ưu tiên (+ là ưu tiên hơn),906,-8.0,-39.0,24.0,chưa phân biệt,-16.0,-35.0,3.0,chưa phân biệt,0.0418,-8.0,-42.0,24.0,chưa phân biệt
+pilot,exp2_no_api_minus_full_sync,TN2: không API − đồng bộ toàn bộ,906,110.0,71.0,149.0,dương rõ,44.0,22.0,67.0,dương rõ,0.9998,-66.0,-100.0,-33.0,âm rõ
